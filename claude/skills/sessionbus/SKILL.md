@@ -19,7 +19,7 @@ package's native per-launch plugin. Ordinary and unconfigured plain nested
 launch's groups for an integrated child.
 
 Use `mcp__plugin_sessionbus_sessionbus__sessionbus` with `{action, arguments}`. Its advertised
-`action` enum comes from the pinned public kit: list, send, spawn, describe,
+`action` enum comes from the pinned public kit: list, send, spawn, describe, models,
 trace, run, start, wait, status, ack, interrupt, close, forget, transfer.offer,
 transfer.request, transfer.accept, transfer.cancel and transfer.status. Use the actual
 tool and daemon schemas for each arguments object; do not invent convenience methods.
@@ -124,6 +124,10 @@ The setting applies only to later traffic, is not persisted, and supplies no
 history, replay, Run events, lane lifecycle events or native model content.
 
 ## Choose independent lane policies
+
+Use the Sessionbus `models` action with `product` and optional `host`
+to get the model IDs for a fresh lane. If the returned state is `available`,
+pass a returned ID unchanged as `open.model` when spawning on that host.
 
 Fresh lanes default to `persistent:false` and `auto_close_ms:60000`.
 Persistence controls owner-exit cleanup only. Automatic close starts after a
