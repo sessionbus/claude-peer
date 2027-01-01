@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"os"
+	"path/filepath"
 
 	"github.com/sessionbus/claude-peer/wrappers/claude/interactive"
 	"github.com/sessionbus/peer-common/modelcatalog"
@@ -16,6 +17,10 @@ func (*Wrapper) Models(ctx context.Context) ([]string, error) {
 	path, err := interactive.NativePath(interactive.Environment(os.Environ()), ".")
 	if err != nil {
 		return nil, err
+	}
+	if !filepath.IsAbs(path) {
+		// Execute the path already selected by NativePath without a second PATH lookup.
+		path = "." + string(os.PathSeparator) + path
 	}
 	cmd := modelcatalog.Command(ctx, path, "-p", "--input-format", "stream-json",
 		"--output-format", "stream-json", "--verbose", "--no-session-persistence", "--strict-mcp-config")
